@@ -20,7 +20,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * GET /api/bingo            live, upcoming and recent games, and the winners board
- * GET /api/bingo?past=12    the next page of past games
+ * GET /api/bingo?past=12    the next page of past games.
  *
  * A fixed number of queries: three game lists, their discussions, winners,
  * the viewer's cards, the board and one users query.

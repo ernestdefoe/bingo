@@ -3,7 +3,6 @@
 namespace ErnestDefoe\Bingo\Api;
 
 use Carbon\Carbon;
-use ErnestDefoe\Bingo\Claim;
 use ErnestDefoe\Bingo\Game;
 use ErnestDefoe\Bingo\Presenter;
 use ErnestDefoe\Bingo\Pulse;
@@ -22,7 +21,7 @@ use Psr\Http\Server\RequestHandlerInterface;
 
 /**
  * POST  /api/bingo/games        a new game
- * PATCH /api/bingo/games/{id}   the host or a moderator edits it, or {action: start|end}
+ * PATCH /api/bingo/games/{id}   the host or a moderator edits it, or {action: start|end}.
  *
  * Cards are dealt by pool position, so once anyone has a card the pool is
  * locked: labels can still be corrected, squares cannot come or go.
@@ -309,6 +308,7 @@ class SaveController implements RequestHandlerInterface
         if (! is_string($value) || ! preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/', $value)) {
             return null;
         }
+
         try {
             return Carbon::parse($value)->utc()->startOfMinute();
         } catch (\Throwable) {
