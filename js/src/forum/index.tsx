@@ -12,18 +12,13 @@ import DiscussionBingo from './components/DiscussionBingo';
 export { default as extend } from './extend';
 
 /*
- * forum.js is loaded on every page, so it only wires things up: the routes,
- * the sidebar link, the games under a discussion's title, the "Start a
+ * forum.js is loaded on every page, so it only wires things up: the sidebar
+ * link, the games under a discussion's title, the "Start a
  * Bingo game" control, the event posts and notifications. Pages, the card
  * and the forms are one chunk (play), fetched when first opened.
  */
 
-const page = (name: 'HubPage' | 'GamePage') => () => import('./play').then(async (play) => (await play.loadCore(), { default: play[name] }));
-
 app.initializers.add('ernestdefoe/bingo', () => {
-  app.routes['bingo'] = { path: '/bingo', component: page('HubPage') };
-  app.routes['bingo.game'] = { path: '/bingo/:id', component: page('GamePage') };
-
   // String form: these components live in lazy chunks, and extending an imported copy patches one core never renders.
   extend('flarum/forum/components/IndexSidebar', 'navItems', function (items: ItemList<Mithril.Children>) {
     if (!app.forum.attribute('bingoCanView') || !app.forum.attribute('bingoNav')) return;
