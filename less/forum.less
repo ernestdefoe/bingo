@@ -245,7 +245,7 @@ a.BingoPerson:hover {
 .BingoCell-confirmed {
   position: absolute;
   top: 3px;
-  right: 3px;
+  inset-inline-end: 3px;
   z-index: 2;
   width: 16px;
   height: 16px;
@@ -258,7 +258,7 @@ a.BingoPerson:hover {
 
   @media @phone {
     top: 2px;
-    right: 2px;
+    inset-inline-end: 2px;
     width: 13px;
     height: 13px;
     font-size: 7px;
@@ -489,7 +489,7 @@ a.BingoPerson:hover {
   color: var(--text-color);
 }
 .BingoPanel-count {
-  margin-left: auto;
+  margin-inline-start: auto;
   font-size: 12px;
   font-weight: normal;
   color: var(--muted-color);
@@ -534,7 +534,7 @@ a.BingoPerson:hover {
 .BingoCall-chips {
   display: inline-flex;
   gap: 4px;
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .BingoCall-toggle {
   background: none;
@@ -579,7 +579,7 @@ a.BingoPerson:hover {
   min-width: 0;
 }
 .BingoAway {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex-shrink: 0;
   font-size: 12px;
   color: var(--muted-color);
@@ -623,7 +623,7 @@ a.BingoPerson:hover {
 }
 .BingoSquare-bar {
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0;
   bottom: 0;
   background: var(--primary-color);
@@ -722,6 +722,9 @@ a.BingoPerson:hover {
 }
 .BingoTile--live {
   box-shadow: inset 4px 0 0 @bingo-live;
+  &:dir(rtl) {
+    box-shadow: inset -4px 0 0 @bingo-live;
+  }
 }
 .BingoTile-top {
   display: flex;
@@ -781,13 +784,13 @@ a.BingoPerson:hover {
   color: var(--muted-color);
 }
 .BingoBoard-score {
-  margin-left: auto;
+  margin-inline-start: auto;
   flex-shrink: 0;
   font-weight: bold;
   white-space: nowrap;
 }
 .BingoBoard-medal {
-  margin-left: 4px;
+  margin-inline-start: 4px;
 
   small {
     font-size: 11px;
@@ -804,7 +807,7 @@ a.BingoPerson:hover {
   // A gutter of its own on themes whose hero has no side padding on phones (Bespoke).
   max-width: ~"min(680px, calc(100vw - 24px))";
   margin: 14px auto 0;
-  text-align: left;
+  text-align: start;
 }
 .DiscussionHero .BingoStrip {
   display: flex;
@@ -819,6 +822,9 @@ a.BingoPerson:hover {
 
   &--live {
     box-shadow: inset 4px 0 0 @bingo-live, 0 2px 8px var(--shadow-color, rgba(0, 0, 0, 0.12));
+    &:dir(rtl) {
+      box-shadow: inset -4px 0 0 @bingo-live, 0 2px 8px var(--shadow-color, rgba(0, 0, 0, 0.12));
+    }
   }
 }
 .DiscussionHero .BingoStrip-icon {
@@ -874,7 +880,7 @@ a.BingoPerson:hover {
     font-weight: bold;
   }
   .BingoChip {
-    margin-left: 4px;
+    margin-inline-start: 4px;
   }
 }
 .BingoPost-labels {
@@ -893,7 +899,7 @@ a.BingoPerson:hover {
 // Core greys every link in an event post; the Play button keeps its own colours.
 .EventPost a.BingoPost-play,
 .EventPost a.BingoPost-play:hover {
-  margin-left: 6px;
+  margin-inline-start: 6px;
   vertical-align: middle;
   background: var(--button-primary-bg, var(--primary-color));
   color: var(--button-primary-color, #fff);
@@ -986,4 +992,9 @@ a.BingoPerson:hover {
     display: block;
     width: 100%;
   }
+}
+
+// Back and next arrows follow the reading direction on right-to-left forums.
+:dir(rtl) .BingoCardModal-more .fa-arrow-right {
+  transform: scaleX(-1);
 }
