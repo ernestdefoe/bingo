@@ -21,7 +21,7 @@ class Presenter
     public const LEADERS = 8;
     public const BOARD_TTL = 10;
 
-    public function __construct(private readonly SlugManager $slugs, private readonly Cache $cache)
+    public function __construct(private readonly SlugManager $slugs, private readonly Cache $cache, private readonly Pictures $pictures)
     {
     }
 
@@ -155,7 +155,7 @@ class Presenter
             'username' => $user->username,
             'displayName' => $user->display_name,
             'slug' => $slugger->toSlug($user),
-            'avatarUrl' => $user->avatar_url,
+            'avatarUrl' => $this->pictures->of($user),
         ])->values()->all();
     }
 

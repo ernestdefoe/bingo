@@ -22,6 +22,7 @@ use ErnestDefoe\Bingo\Gdpr\BingoData;
 use ErnestDefoe\Bingo\Http\PageContent;
 use ErnestDefoe\Bingo\Notification\ResultBlueprint;
 use ErnestDefoe\Bingo\Notification\ReviewBlueprint;
+use ErnestDefoe\Bingo\Pictures;
 use ErnestDefoe\Bingo\Post\BingoPost;
 use ErnestDefoe\Bingo\Settings;
 use Flarum\Api\Context;
@@ -104,6 +105,8 @@ return [
         }),
 
     (new Extend\Conditional())
+        // Members' pictures follow the Gravatar extension's settings.
+        ->whenExtensionEnabled('ianm-gravatar', fn () => [new Pictures()])
         ->whenExtensionEnabled('flarum-gdpr', fn () => [
             (new UserData())->addType(BingoData::class),
         ]),
